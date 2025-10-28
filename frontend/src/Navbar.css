@@ -1,0 +1,162 @@
+/* src/Navbar.css - With Hamburger Menu */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #2d3748;
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  position: relative; /* Needed for absolute positioning of mobile menu */
+  z-index: 10; /* Ensure navbar stays on top */
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* --- Desktop Links --- */
+.navbar-links.desktop-links {
+  list-style: none;
+  display: flex; /* Displayed by default */
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  flex-grow: 1;
+  justify-content: center;
+}
+
+.navbar-links a {
+  color: #a0aec0;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+  padding: 0.25rem 0;
+  white-space: nowrap;
+}
+
+.navbar-links a:hover {
+  color: white;
+}
+
+.navbar-links a.active {
+  color: #63b3ed;
+  font-weight: bold;
+  border-bottom: 2px solid #63b3ed;
+}
+
+/* --- Desktop Logout Button --- */
+.navbar-logout.desktop-logout {
+  display: block; /* Displayed by default */
+  width: auto !important;
+  flex: none !important;
+  padding: 0.5rem 1rem !important;
+  flex-shrink: 0;
+}
+
+/* --- Hamburger Button --- */
+.hamburger-button {
+  display: none; /* Hidden by default */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 1001; /* Above overlay background, below overlay content */
+}
+
+.hamburger-button div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 5px 0;
+  transition: all 0.3s ease;
+}
+
+/* --- Mobile Menu Overlay --- */
+.mobile-menu {
+  position: fixed; /* Full screen overlay */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(31, 41, 55, 0.98); /* Slightly transparent dark bg */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(100%); /* Start off-screen */
+  transition: transform 0.3s ease-in-out;
+  z-index: 1000; /* Below close button, above page content */
+  visibility: hidden; /* Hide when closed */
+}
+
+.mobile-menu.open {
+  transform: translateX(0); /* Slide in */
+  visibility: visible; /* Show when open */
+}
+
+/* --- Close Button --- */
+.close-button {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  z-index: 1001; /* Above overlay background */
+}
+
+/* --- Mobile Links --- */
+.navbar-links.mobile-nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column; /* Stack vertically */
+  align-items: center;
+  gap: 2rem; /* More space between links */
+}
+
+.navbar-links.mobile-nav-links a {
+  font-size: 1.5rem; /* Larger font size */
+  color: #e5e7eb; /* Lighter gray for mobile */
+  font-weight: 600;
+}
+.navbar-links.mobile-nav-links a.active {
+    color: #93c5fd; /* Lighter blue */
+    border-bottom: 2px solid #93c5fd;
+}
+
+/* --- Mobile Logout Button --- */
+.navbar-logout.mobile-logout {
+    margin-top: 3rem; /* Space above logout */
+    width: 80% !important; /* Make button wider */
+    max-width: 250px;
+    padding: 0.8rem 1rem !important; /* Slightly larger padding */
+    font-size: 1.1rem;
+}
+
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 768px) {
+  .navbar-links.desktop-links,
+  .navbar-logout.desktop-logout {
+    display: none; /* Hide desktop links and logout */
+  }
+
+  .hamburger-button {
+    display: block; /* Show hamburger button */
+  }
+
+  .navbar {
+      justify-content: space-between; /* Keep brand left, hamburger right */
+      padding: 0.75rem 1rem; /* Adjust padding */
+      flex-wrap: nowrap; /* Prevent wrapping on mobile navbar itself */
+  }
+}
